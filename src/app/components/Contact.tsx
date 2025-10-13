@@ -23,28 +23,31 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-16 px-6 bg-white">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold mb-6 text-center text-black">
-          ติดต่อ
-        </h2>
-        <p className="text-base md:text-lg text-gray-700 text-center mb-10 max-w-2xl mx-auto">
-          ยินดีรับฟังข้อเสนอแนะและโอกาสความร่วมมือด้านเทคโนโลยีสิ่งแวดล้อม IoT และโอเพนซอร์ส
-        </p>
+    <section id="contact" className="min-h-screen flex items-center py-24 px-8 bg-gradient-to-br from-pastel-pink via-pastel-peach to-pastel-yellow">
+      <div className="max-w-5xl mx-auto w-full">
+        <div className="text-center mb-16">
+          <h2 className="text-5xl md:text-6xl font-bold mb-4 text-gray-800">
+            ติดต่อ
+          </h2>
+          <div className="w-24 h-1 bg-pastel-lavender mx-auto mb-8"></div>
+          <p className="text-xl md:text-2xl text-gray-700 max-w-3xl mx-auto leading-relaxed">
+            ยินดีรับฟังข้อเสนอแนะและโอกาสความร่วมมือด้านเทคโนโลยีสิ่งแวดล้อม IoT และโอเพนซอร์ส
+          </p>
+        </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-6 md:grid-cols-2">
           {contacts.map((contact) => (
             <a
               key={contact.label}
               href={contact.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-2 border-black p-6 hover:bg-black hover:text-white transition-colors group"
+              className="bg-white p-8 rounded-3xl shadow-xl hover:shadow-2xl transition-all transform hover:scale-105"
             >
-              <div className="text-sm font-semibold text-gray-600 group-hover:text-gray-300 mb-1">
+              <div className="text-sm font-bold text-gray-500 mb-2">
                 {contact.label}
               </div>
-              <div className="text-lg font-bold">{contact.value}</div>
+              <div className="text-2xl font-bold text-gray-800">{contact.value}</div>
             </a>
           ))}
         </div>

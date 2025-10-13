@@ -24,20 +24,23 @@ export default function Projects() {
   ];
 
   return (
-    <section id="projects" className="py-16 px-6 bg-white">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center text-black">
-          โครงการ
-        </h2>
+    <section id="projects" className="min-h-screen flex items-center py-24 px-8 bg-gradient-to-br from-pastel-sage via-pastel-mint to-pastel-blue">
+      <div className="max-w-7xl mx-auto w-full">
+        <div className="text-center mb-16">
+          <h2 className="text-5xl md:text-6xl font-bold mb-4 text-gray-800">
+            โครงการ
+          </h2>
+          <div className="w-24 h-1 bg-pastel-peach mx-auto"></div>
+        </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <article
               key={project.title}
-              className="border-2 border-black p-6 hover:shadow-lg transition-shadow bg-white"
+              className="bg-white p-8 rounded-3xl shadow-2xl hover:shadow-3xl transition-all transform hover:scale-105"
             >
-              <div className="flex justify-between items-start mb-4">
-                <h3 className="text-2xl font-bold text-black">
+              <div className="flex justify-between items-start mb-6">
+                <h3 className="text-3xl font-bold text-gray-800">
                   {project.title}
                 </h3>
                 {project.link && (
@@ -45,22 +48,22 @@ export default function Projects() {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-semibold text-black hover:underline"
+                    className="text-sm font-bold text-pastel-blue hover:text-gray-800 transition-colors"
                   >
                     Link →
                   </a>
                 )}
               </div>
 
-              <p className="text-gray-700 mb-6 leading-relaxed">
+              <p className="text-gray-700 mb-8 leading-relaxed text-lg">
                 {project.description}
               </p>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-3">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-3 py-1 bg-black text-white text-sm font-medium"
+                    className="px-4 py-2 bg-gradient-to-r from-pastel-lavender to-pastel-pink text-gray-800 text-sm font-bold rounded-full"
                   >
                     {tag}
                   </span>
