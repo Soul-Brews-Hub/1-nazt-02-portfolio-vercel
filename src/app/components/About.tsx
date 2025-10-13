@@ -12,13 +12,13 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-20 px-6 bg-gray-50">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center text-black">
+    <section id="about" className="py-16 px-6 bg-gray-50">
+      <div className="max-w-5xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center text-black">
           เกี่ยวกับ
         </h2>
 
-        <div className="space-y-6 mb-12 text-lg text-gray-700 leading-relaxed">
+        <div className="space-y-4 mb-10 text-base md:text-lg text-gray-700 leading-relaxed">
           <p>
             สวัสดีครับ ผมเป็น Full-stack Developer และวิศวกร IoT ที่มุ่งเน้นการแก้ไขปัญหาสิ่งแวดล้อมที่สำคัญในระดับภูมิภาค
             ทั้งมลพิษทางอากาศ อุทกภัย และการใช้พลังงานอย่างมีประสิทธิภาพ
@@ -36,10 +36,10 @@ export default function About() {
         </div>
 
         <div>
-          <h3 className="text-2xl md:text-3xl font-bold mb-6 text-black">
+          <h3 className="text-2xl md:text-3xl font-bold mb-5 text-black">
             ความเชี่ยวชาญ
           </h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
             {skills.map((skill) => (
               <div
                 key={skill}

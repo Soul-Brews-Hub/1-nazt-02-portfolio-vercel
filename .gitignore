@@ -35,3 +35,6 @@ yarn-error.log*
 
 # Context directory (cloned repo for reference)
 .context/
+
+# Temporary files
+.tmp/

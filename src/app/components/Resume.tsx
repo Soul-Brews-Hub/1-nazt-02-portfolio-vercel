@@ -70,15 +70,15 @@ export default function Resume() {
   ];
 
   return (
-    <section id="resume" className="py-20 px-6 bg-gray-50">
+    <section id="resume" className="py-16 px-6 bg-gray-50">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center text-black">
+        <h2 className="text-3xl md:text-4xl font-bold mb-10 text-center text-black">
           ประวัติการทำงานและการศึกษา
         </h2>
 
         {/* Experience */}
-        <div className="mb-16">
-          <h3 className="text-3xl font-bold mb-8 text-black">ประสบการณ์ทำงาน</h3>
+        <div className="mb-12">
+          <h3 className="text-2xl md:text-3xl font-bold mb-6 text-black">ประสบการณ์ทำงาน</h3>
           <div className="space-y-8">
             {experience.map((item, index) => (
               <div
@@ -104,8 +104,8 @@ export default function Resume() {
         </div>
 
         {/* Education */}
-        <div className="mb-16">
-          <h3 className="text-3xl font-bold mb-8 text-black">การศึกษา</h3>
+        <div className="mb-12">
+          <h3 className="text-2xl md:text-3xl font-bold mb-6 text-black">การศึกษา</h3>
           <div className="space-y-8">
             {education.map((item, index) => (
               <div
@@ -134,7 +134,7 @@ export default function Resume() {
 
         {/* Awards */}
         <div>
-          <h3 className="text-3xl font-bold mb-8 text-black">
+          <h3 className="text-2xl md:text-3xl font-bold mb-6 text-black">
             ผลงานตีพิมพ์และรางวัล
           </h3>
           <div className="space-y-8">

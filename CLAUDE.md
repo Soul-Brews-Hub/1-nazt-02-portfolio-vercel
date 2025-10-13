@@ -258,12 +258,14 @@ When you see `lll`, execute relevant `gh` and `git` commands in parallel to get 
 **⚠️ CRITICAL**: The AI Diary and Honest Feedback sections are MANDATORY. These provide essential context and continuous improvement insights. Never skip these sections.
 
 1.  **Gather Session Data**: `git diff --name-only main...HEAD`, `git log --oneline main...HEAD`, and session timestamps.
-2.  **Create Retrospective Document**: Use the template to create a markdown file in `retrospectives/` with ALL required sections, especially:
+2.  **Create Retrospective Document**: Use the template to create a markdown file in the **centralized `0x-retrospective` repository** with ALL required sections, especially:
     - **AI Diary**: First-person narrative of the session experience
     - **Honest Feedback**: Frank assessment of what worked and what didn't
 3.  **Validate Completeness**: Use the retrospective validation checklist to ensure no sections are skipped.
 4.  **Update CLAUDE.md**: Copy any new lessons learned to the main guidelines. ** Append to to botoom only **
-5.  **Link to GitHub**: Commit the retrospective and comment on the relevant issue/PR.
+5.  **Commit & Link**: Commit to centralized repo, push, and link to relevant issue/PR.
+
+**Note**: Retrospectives are stored in `Soul-Brews-Hub/0x-retrospective` under `participants/1-nazt/` to prevent conflicts and enable knowledge sharing across the workshop.
 
 **Time Zone Note**:
 -   **PRIMARY TIME ZONE: [Your Time Zone]** - Always show the primary time zone first.
@@ -271,18 +273,22 @@ When you see `lll`, execute relevant `gh` and `git` commands in parallel to get 
 -   Filenames may use UTC for technical consistency.
 
 
-**Step 3: Create Retrospective Document**
+**Step 3: Create Retrospective Document in Centralized Repository**
 ```bash
+# Configuration - Centralized retrospective repository
+RETRO_REPO_PATH="$HOME/Code/github.com/Soul-Brews-Hub/0x-retrospective"
+PARTICIPANT_ID="1-nazt"
+
 # Get session date and times
 SESSION_DATE=$(date +"%Y-%m-%d")
 END_TIME_UTC=$(date -u +"%H:%M")
 END_TIME_LOCAL=$(TZ='Asia/Bangkok' date +"%H:%M")
 
-# Create directory structure
-mkdir -p retrospectives/$(date +%Y/%m)
+# Create directory structure in centralized repo
+mkdir -p "$RETRO_REPO_PATH/participants/$PARTICIPANT_ID/$(date +%Y/%m)"
 
 # Create retrospective file with auto-filled date/time
-cat > retrospectives/$(date +%Y/%m)/${SESSION_DATE}_${END_TIME_UTC//:/-}_retrospective.md << EOF
+cat > "$RETRO_REPO_PATH/participants/$PARTICIPANT_ID/$(date +%Y/%m)/${SESSION_DATE}_${END_TIME_UTC//:/-}_retrospective.md" << EOF
 # Session Retrospective
 
 **Session Date**: ${SESSION_DATE}
@@ -387,15 +393,22 @@ EOF
 - Add any new patterns or anti-patterns discovered
 - Update user preferences if any were observed
 
-**Step 5: Link to GitHub**
+**Step 5: Commit to Centralized Repo and Link to GitHub**
 ```bash
-# Add retrospective to git
-git add retrospectives/
-git commit -m "docs: Add session retrospective $(date +%Y-%m-%d)"
+# Commit retrospective to centralized repo
+cd "$RETRO_REPO_PATH"
+git add .
+git commit -m "docs: Add retrospective for $PARTICIPANT_ID $(date +%Y-%m-%d)"
+git push
 
-# Comment on relevant issue/PR with actual path
-RETRO_PATH="retrospectives/$(date +%Y/%m)/$(date +%Y-%m-%d_%H-%M)_retrospective.md"
-gh issue comment XXX --body "Session retrospective created: ${RETRO_PATH}"
+# Return to project directory
+cd -
+
+# Generate GitHub URL for retrospective
+RETRO_URL="https://github.com/Soul-Brews-Hub/0x-retrospective/blob/main/participants/$PARTICIPANT_ID/$(date +%Y/%m)/${SESSION_DATE}_${END_TIME_UTC//:/-}_retrospective.md"
+
+# Comment on relevant issue/PR with link
+gh issue comment XXX --body "Session retrospective: $RETRO_URL"
 ```
 
 **Time Zone Note**: 
