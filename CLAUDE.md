@@ -258,14 +258,18 @@ When you see `lll`, execute relevant `gh` and `git` commands in parallel to get 
 **⚠️ CRITICAL**: The AI Diary and Honest Feedback sections are MANDATORY. These provide essential context and continuous improvement insights. Never skip these sections.
 
 1.  **Gather Session Data**: `git diff --name-only main...HEAD`, `git log --oneline main...HEAD`, and session timestamps.
-2.  **Create Retrospective Document**: Use the template to create a markdown file in the **centralized `0x-retrospective` repository** with ALL required sections, especially:
+2.  **Create Retrospective Document**: Use the template to create a markdown file in the **centralized `0x-retrospective` repository** (flat structure: `participants/1-nazt/YYYY-MM-DD_HH-MM_retrospective.md`) with ALL required sections, especially:
     - **AI Diary**: First-person narrative of the session experience
     - **Honest Feedback**: Frank assessment of what worked and what didn't
 3.  **Validate Completeness**: Use the retrospective validation checklist to ensure no sections are skipped.
 4.  **Update CLAUDE.md**: Copy any new lessons learned to the main guidelines. ** Append to to botoom only **
 5.  **Commit & Link**: Commit to centralized repo, push, and link to relevant issue/PR.
+6.  **Update Lessons Learned**: Extract key learnings to `lessons-learned/1-nazt/` (patterns/mistakes/discoveries).
 
-**Note**: Retrospectives are stored in `Soul-Brews-Hub/0x-retrospective` under `participants/1-nazt/` to prevent conflicts and enable knowledge sharing across the workshop.
+**Note**:
+- Retrospectives are stored in `Soul-Brews-Hub/0x-retrospective` under `participants/1-nazt/` (flat structure)
+- Lessons extracted to `lessons-learned/1-nazt/` for organized reference
+- This prevents conflicts and enables knowledge sharing across the workshop
 
 **Time Zone Note**:
 -   **PRIMARY TIME ZONE: [Your Time Zone]** - Always show the primary time zone first.
@@ -284,11 +288,8 @@ SESSION_DATE=$(date +"%Y-%m-%d")
 END_TIME_UTC=$(date -u +"%H:%M")
 END_TIME_LOCAL=$(TZ='Asia/Bangkok' date +"%H:%M")
 
-# Create directory structure in centralized repo
-mkdir -p "$RETRO_REPO_PATH/participants/$PARTICIPANT_ID/$(date +%Y/%m)"
-
-# Create retrospective file with auto-filled date/time
-cat > "$RETRO_REPO_PATH/participants/$PARTICIPANT_ID/$(date +%Y/%m)/${SESSION_DATE}_${END_TIME_UTC//:/-}_retrospective.md" << EOF
+# Create retrospective file (flat structure - no date subdirectories)
+cat > "$RETRO_REPO_PATH/participants/$PARTICIPANT_ID/${SESSION_DATE}_${END_TIME_UTC//:/-}_retrospective.md" << EOF
 # Session Retrospective
 
 **Session Date**: ${SESSION_DATE}
@@ -405,10 +406,26 @@ git push
 cd -
 
 # Generate GitHub URL for retrospective
-RETRO_URL="https://github.com/Soul-Brews-Hub/0x-retrospective/blob/main/participants/$PARTICIPANT_ID/$(date +%Y/%m)/${SESSION_DATE}_${END_TIME_UTC//:/-}_retrospective.md"
+RETRO_URL="https://github.com/Soul-Brews-Hub/0x-retrospective/blob/main/participants/$PARTICIPANT_ID/${SESSION_DATE}_${END_TIME_UTC//:/-}_retrospective.md"
 
 # Comment on relevant issue/PR with link
 gh issue comment XXX --body "Session retrospective: $RETRO_URL"
+```
+
+**Step 6: Update Lessons Learned**
+```bash
+# After creating retrospective, review and extract learnings
+cd "$RETRO_REPO_PATH"
+
+# Update relevant lessons-learned files:
+# - lessons-learned/$PARTICIPANT_ID/patterns.md - New patterns discovered
+# - lessons-learned/$PARTICIPANT_ID/mistakes.md - Errors and how to avoid
+# - lessons-learned/$PARTICIPANT_ID/discoveries.md - New insights or tools
+
+# Commit all changes together
+git add .
+git commit -m "docs: Add retrospective and update lessons learned $SESSION_DATE"
+git push
 ```
 
 **Time Zone Note**: 
