@@ -258,18 +258,18 @@ When you see `lll`, execute relevant `gh` and `git` commands in parallel to get 
 **⚠️ CRITICAL**: The AI Diary and Honest Feedback sections are MANDATORY. These provide essential context and continuous improvement insights. Never skip these sections.
 
 1.  **Gather Session Data**: `git diff --name-only main...HEAD`, `git log --oneline main...HEAD`, and session timestamps.
-2.  **Create Retrospective Document**: Use the template to create a markdown file in the **centralized `0x-retrospective` repository** (flat structure: `participants/1-nazt/YYYY-MM-DD_HH-MM_retrospective.md`) with ALL required sections, especially:
+2.  **Create Retrospective Locally**: Create markdown file in `.tmp/` directory with ALL required sections, especially:
     - **AI Diary**: First-person narrative of the session experience
     - **Honest Feedback**: Frank assessment of what worked and what didn't
 3.  **Validate Completeness**: Use the retrospective validation checklist to ensure no sections are skipped.
-4.  **Update CLAUDE.md**: Copy any new lessons learned to the main guidelines. ** Append to to botoom only **
-5.  **Commit & Link**: Commit to centralized repo, push, and link to relevant issue/PR.
-6.  **Update Lessons Learned**: Extract key learnings to `lessons-learned/1-nazt/` (patterns/mistakes/discoveries).
+4.  **Forward to Central Repository**: Create issue in `Soul-Brews-Hub/0x-retrospective` with retrospective content
+5.  **Link from Current Project**: Comment on relevant issue/PR with link to retrospective issue
 
-**Note**:
-- Retrospectives are stored in `Soul-Brews-Hub/0x-retrospective` under `participants/1-nazt/` (flat structure)
-- Lessons extracted to `lessons-learned/1-nazt/` for organized reference
-- This prevents conflicts and enables knowledge sharing across the workshop
+**Workflow**: Forward-context approach (no local clone needed)
+- Create retrospective locally in `.tmp/` directory
+- Forward as issue to `Soul-Brews-Hub/0x-retrospective`
+- Workshop organizer processes issues and commits to repository
+- Async workflow - no waiting for merges, no conflicts possible
 
 **Time Zone Note**:
 -   **PRIMARY TIME ZONE: [Your Time Zone]** - Always show the primary time zone first.
@@ -277,10 +277,9 @@ When you see `lll`, execute relevant `gh` and `git` commands in parallel to get 
 -   Filenames may use UTC for technical consistency.
 
 
-**Step 3: Create Retrospective Document in Centralized Repository**
+**Step 3: Create Retrospective Document Locally**
 ```bash
-# Configuration - Centralized retrospective repository
-RETRO_REPO_PATH="$HOME/Code/github.com/Soul-Brews-Hub/0x-retrospective"
+# Configuration
 PARTICIPANT_ID="1-nazt"
 
 # Get session date and times
@@ -288,8 +287,8 @@ SESSION_DATE=$(date +"%Y-%m-%d")
 END_TIME_UTC=$(date -u +"%H:%M")
 END_TIME_LOCAL=$(TZ='Asia/Bangkok' date +"%H:%M")
 
-# Create retrospective file (flat structure - no date subdirectories)
-cat > "$RETRO_REPO_PATH/participants/$PARTICIPANT_ID/${SESSION_DATE}_${END_TIME_UTC//:/-}_retrospective.md" << EOF
+# Create retrospective file in .tmp/ directory
+cat > ".tmp/retrospective_${SESSION_DATE}_${END_TIME_UTC//:/-}.md" << EOF
 # Session Retrospective
 
 **Session Date**: ${SESSION_DATE}
@@ -389,44 +388,34 @@ cat > "$RETRO_REPO_PATH/participants/$PARTICIPANT_ID/${SESSION_DATE}_${END_TIME_
 EOF
 ```
 
-**Step 4: Update CLAUDE.md**
-- Copy any new lessons learned to the Lessons Learned section
-- Add any new patterns or anti-patterns discovered
-- Update user preferences if any were observed
-
-**Step 5: Commit to Centralized Repo and Link to GitHub**
+**Step 4: Forward Retrospective to Central Repository**
 ```bash
-# Commit retrospective to centralized repo
-cd "$RETRO_REPO_PATH"
-git add .
-git commit -m "docs: Add retrospective for $PARTICIPANT_ID $(date +%Y-%m-%d)"
-git push
+# Forward retrospective as issue to 0x-retrospective
+ISSUE_URL=$(gh issue create \
+  --repo Soul-Brews-Hub/0x-retrospective \
+  --title "context: Retrospective ${SESSION_DATE}_${END_TIME_UTC//:/-} from $PARTICIPANT_ID" \
+  --body "$(cat .tmp/retrospective_${SESSION_DATE}_${END_TIME_UTC//:/-}.md)" \
+  --label context)
 
-# Return to project directory
-cd -
-
-# Generate GitHub URL for retrospective
-RETRO_URL="https://github.com/Soul-Brews-Hub/0x-retrospective/blob/main/participants/$PARTICIPANT_ID/${SESSION_DATE}_${END_TIME_UTC//:/-}_retrospective.md"
-
-# Comment on relevant issue/PR with link
-gh issue comment XXX --body "Session retrospective: $RETRO_URL"
+echo "Retrospective forwarded: $ISSUE_URL"
 ```
 
-**Step 6: Update Lessons Learned**
+**Step 5: Link from Current Project**
 ```bash
-# After creating retrospective, review and extract learnings
-cd "$RETRO_REPO_PATH"
-
-# Update relevant lessons-learned files:
-# - lessons-learned/$PARTICIPANT_ID/patterns.md - New patterns discovered
-# - lessons-learned/$PARTICIPANT_ID/mistakes.md - Errors and how to avoid
-# - lessons-learned/$PARTICIPANT_ID/discoveries.md - New insights or tools
-
-# Commit all changes together
-git add .
-git commit -m "docs: Add retrospective and update lessons learned $SESSION_DATE"
-git push
+# Comment on current project issue with link to retrospective issue
+gh issue comment XXX --body "Retrospective forwarded: $ISSUE_URL"
 ```
+
+**Step 6: Cleanup (Optional)**
+```bash
+# Remove temporary file if desired
+rm .tmp/retrospective_${SESSION_DATE}_${END_TIME_UTC//:/-}.md
+```
+
+**Note**: Workshop organizer will process the retrospective issue and:
+- Commit to `participants/$PARTICIPANT_ID/${SESSION_DATE}_${END_TIME_UTC//:/-}_retrospective.md`
+- Extract lessons to `lessons-learned/$PARTICIPANT_ID/` files
+- Close issue with link to committed file
 
 **Time Zone Note**: 
 - **PRIMARY TIME ZONE: GMT+7 (Bangkok time)** - Always show GMT+7 time first
